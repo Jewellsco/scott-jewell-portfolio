@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Godspeed Basketball · Scott Jewell</title>
+<meta name="description" content="The website, parent portal, admin tools and iPhone app that run a youth basketball club in Denver. Designed by Scott Jewell, built by directing AI coding agents.">
+<link rel="canonical" href="https://scottjewell.app/case-godspeed">
+<meta property="og:title" content="Godspeed Basketball, a case study by Scott Jewell">
+<meta property="og:description" content="A youth basketball club, run from one place. Run a play on the working board.">
+<meta property="og:url" content="https://scottjewell.app/case-godspeed">
+<meta property="og:image" content="https://scottjewell.app/assets/og-card.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/case-product.css">
+<style>
+  .gs{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:#eef0f3;color:#111;line-height:1.4}
+  .gs-body{flex:1;overflow-y:auto;padding:30px 16px 18px}
+  .gs-h{font-size:27px;font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+  .gs label,.gs .lbl{display:block;font-size:13px;font-weight:600;color:#52525b;margin:0 4px 6px}
+  .gs input{width:100%;height:46px;border:1px solid #8e8e96;border-radius:12px;background:#fff;padding:0 12px;font-size:16px;margin-bottom:14px}
+  .gs-btn{width:100%;min-height:48px;border:0;border-radius:999px;background:#2563eb;color:#fff;font-size:16px;font-weight:700}
+  .gs-btn:hover{background:#1d4ed8}
+  .gs-btn:disabled{background:#d4d4d8;color:#52525b;cursor:default}
+  .gs-note{background:#e8effd;color:#1e40af;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+  .gs-card{background:#fff;border-radius:16px;overflow:hidden}
+  .gs-row{display:flex;align-items:center;gap:10px;padding:10px 6px 10px 16px;border-top:1px solid #e4e4e7;font-size:14px}
+  .gs-row:first-child{border-top:0}
+  .gs-row div{flex:1}.gs-row b{display:block;font-size:15px}.gs-row small{color:#52525b;font-size:13px}
+  .gs-x{width:44px;height:44px;border:0;background:none;color:#52525b;font-size:20px;border-radius:50%}
+  .gs-x:hover{background:#eef0f3}
+  .gs-foot{background:#f7f7f8;border-top:1px solid #e4e4e7;padding:14px 16px 20px;text-align:center;font-size:12.5px;color:#52525b}
+  .gs-foot .gs-btn{margin-bottom:7px}
+  .gs-day{font-size:15px;font-weight:700;margin:16px 4px 8px}
+  .gs-game{background:#1d4ed8;color:#fff;border-radius:18px;padding:15px 16px;margin-bottom:10px}
+  .gs-game b{font-size:17px;display:block}.gs-game span{font-size:14px;color:#e8effd}
+  .gs-game.moved{animation:pop .5s ease}
+  @keyframes pop{40%{transform:scale(1.025)}}
+  .gs-ans{display:flex;gap:8px;margin-top:12px}
+  .gs-ans button{flex:1;min-height:44px;border-radius:999px;border:1px solid #a9bdf5;background:transparent;color:#fff;font-size:15px;font-weight:700}
+  .gs-ans button:hover{background:#1e3a8a}
+  .gs-ans button[aria-pressed=true]{background:#fff;color:#1d4ed8;border-color:#fff}
+  .gs-post{background:#dbe6fd;border-radius:16px;padding:13px 15px;font-size:14px;margin-bottom:12px}
+  .gs-post b{display:block;color:#1e40af;font-size:13px;margin-bottom:2px}
+  .gs-empty{background:#fff;border-radius:16px;padding:22px 18px;color:#52525b;font-size:15px}
+  .phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+  .move{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px}
+  .move .btn:disabled{background:#E6E3DB;border-color:#E6E3DB;color:#66666C;cursor:default}
+  .plan{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px}
+  .ctl{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:22px}
+  .ctl p{font-size:13.5px;font-weight:600;color:var(--ink-2);margin-bottom:7px}
+  .pr{display:grid;grid-template-columns:74px 1fr auto;gap:12px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+  .pr:first-child{border-top:0}.pr b{font-size:15px}.pr small{display:block;font-size:13.5px;color:var(--ink-2)}
+  .pr.off b,.pr.off time{color:#66666C}
+  .pr time{font-size:14.5px;font-weight:600}
+  .chip{font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px;background:#e8effd;color:#1e40af;white-space:nowrap}
+  .pr.off .chip{background:#EDEBE5;color:#55555B}
+  .dots{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+  .dots i{width:34px;height:52px;border-radius:8px;border:2px solid #A9A69D}
+  .dots i.on{background:#2563eb;border-color:#2563eb}
+  .list{columns:2;column-gap:40px;margin-top:26px;list-style:none}
+  .list li{break-inside:avoid;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+  .list b{color:var(--ink)}
+  .board{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;margin-top:46px;border-radius:28px;overflow:hidden;background:#0b0b0d;color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  .court{touch-action:pan-y;aspect-ratio:560/528;background:#1A3A8F}
+  .court.quiz{cursor:pointer;touch-action:none}.court.quiz .pb [data-p=o3]{cursor:grab}.court:focus-visible{outline-offset:-6px;outline-color:#93C5FD}
+  .bctl{padding:32px 30px;display:flex;flex-direction:column;gap:20px;justify-content:center}
+  .bctl h2{font-size:clamp(28px,3vw,38px);margin:0}
+  .bctl p{color:#D4D4D8;font-size:15.5px}
+  .bctl .seg{background:#26262c;align-self:flex-start}.bctl .seg button{color:#D4D4D8}.bctl .seg button[aria-pressed=true]{background:#fff;color:#111}
+  .bnow{background:#1c1c21;border-radius:16px;padding:16px 18px;min-height:112px}
+  .bnow b{display:block;font-size:17px;color:#fff;margin-bottom:3px}
+  .bgo{min-height:50px;border:0;border-radius:999px;background:#fff;color:#111;font-size:16px;font-weight:700;padding:0 26px}.bgo:hover{background:#dbe6fd}
+  .brow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btog{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid #71717a;background:transparent;color:#fff;font-size:14.5px;font-weight:700}.btog[aria-pressed=true]{background:#FF5722;border-color:#FF5722;color:#111}
+  .bctl input[type=range]{width:100%;height:32px;accent-color:#3b82f6}
+  .club{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:56px}
+  .club img{display:block;width:100%;height:auto;border-radius:22px;border:8px solid #0C0C0D}
+  @media(max-width:900px){.board,.club{grid-template-columns:minmax(0,1fr)}.bctl{padding:26px 20px 30px}}
+  @media(max-width:800px){.phones,.plan{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:600px){.list{columns:1}.pr time{white-space:nowrap;font-size:14px}.pr{grid-template-columns:68px 1fr auto;padding:12px;gap:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scott Jewell</a>
+    <span class="tag">Every name, team and game here is fictional</span>
+  </div>
+<main>
+  <header class="hero">
+    <p class="kicker">Youth sports · Web and iPhone · Founder</p>
+    <h1>A youth basketball club, run from one place</h1>
+    <p class="sub">Godspeed Basketball is a youth club in Denver. I designed its website, parent portal, admin tools and team app, and directed AI coding agents to build them. I coach in the club too, so I use what I design.</p>
+    <div class="btns">
+      <a class="btn" href="https://apps.apple.com/us/app/godspeed-basketball/id6842084381">See it on the App Store</a>
+      <a class="btn ghost" href="https://clubgodspeed.vercel.app">Visit the website</a>
+    </div>
+  </header>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Founder, product designer, coach</dd></div>
+    <div><dt>Timeline</dt><dd>December 2025 to present</dd></div>
+    <div><dt>Used by</dt><dd>Families, coaches, club admin</dd></div>
+    <div><dt>iPhone app</dt><dd>Live since December 5, 2026</dd></div>
+  </dl>
+
+  <section id="board" style="padding-top:0">
+    <div class="board">
+      <div class="court" id="court"></div>
+      <div class="bctl">
+        <h2>A play board that teaches the play</h2>
+        <div class="seg" role="group" aria-label="Who is using it" id="bmode"><button type="button" data-v="coach" aria-pressed="true">Coach runs it</button><button type="button" data-v="player" aria-pressed="false">Player learns it</button></div>
+        <div class="bnow" id="bnow"></div>
+        <label class="sr" for="scrub">Move through the play</label><input type="range" id="scrub" min="0" max="3" step="0.01" value="0">
+        <div class="brow"><button class="bgo" type="button" id="bgo">Run the play</button><button class="btog" type="button" id="bfire" aria-pressed="true">Hot hand</button><button class="btog" type="button" id="bfloor">Wood floor</button></div>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:26px">A coach draws a play once. The app moves the players through it, then sends it home as homework, where each player drags himself to his own spot. This court is rebuilt from the app’s own drawing.</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/case/godspeed/calls.webp" width="640" height="1392" loading="lazy" alt="Phone board: 1 drives and kicks to the corner while defenders’ calls appear beside them"><figcaption><b>The defense talks</b>Each defender shows what to yell, so kids learn the words with the movement.</figcaption></figure>
+      <figure class="shot"><img src="assets/case/godspeed/beat-zone.webp" width="640" height="1392" loading="lazy" alt="Phone board: 4 flashes to the free-throw line against a 2-3 zone"><figcaption><b>Beat the zone</b>Pick their defense and the board shows where it is open, one move at a time.</figcaption></figure>
+      <figure class="shot"><img src="assets/case/godspeed/reads.webp" width="640" height="1388" loading="lazy" alt="Phone screen: a play running with the mistake marked in orange and two reads below"><figcaption><b>Read the mistake</b>Orange marks the defender who got it wrong, with the two reads that beat it.</figcaption></figure>
+      <figure class="shot"><img src="assets/case/godspeed/right-spot.webp" width="640" height="1388" loading="lazy" alt="Phone screen: a player’s spot is right, his disc lit in blue"><figcaption><b>Learn your spot</b>The player sees only his job, and the answer is the play itself.</figcaption></figure>
+    </div>
+    <div class="club">
+      <img src="assets/case/godspeed/club-look.webp" width="900" height="1296" loading="lazy" alt="iPad board with a red paint, a red border and a different motto">
+      <div><h3 style="font-family:var(--display);font-weight:500;font-size:30px;line-height:1.15;letter-spacing:-.02em">Built so another club could wear it</h3><p class="lead" style="margin-top:12px">The admin sets the colors, name and motto once, and every coach’s board changes. This is the same board with a test look.</p></div>
+    </div>
+  </section>
+
+  <section id="problem">
+    <h2>The club ran on chasing people</h2>
+    <p class="lead">None of these jobs is hard once. A club does them for every family, every season, on top of coaching.</p>
+    <div class="grid g3">
+      <div class="box"><h3>Dues</h3><p>Payments went through Venmo, and late ones had to be chased.</p></div>
+      <div class="box"><h3>Signatures</h3><p>Forms sat unsigned until someone followed up.</p></div>
+      <div class="box"><h3>Changes</h3><p>Tournaments move games. A new time or gym only helps if every family sees it.</p></div>
+    </div>
+  </section>
+
+  <section id="ai">
+    <p class="kicker">Decision one</p>
+    <h2>AI proposes, a person confirms</h2>
+    <p class="lead">Typing a tournament into a calendar is slow, and a wrong time sends a child to an empty gym. So a coach gives the app a link. AI reads the page and lists the games, and nothing reaches a family until the coach has checked it.</p>
+    <div class="demo" id="flow">
+      <div class="demo-top"><b>Follow one tournament from link to family</b><button class="reset" id="flowReset" type="button">Start over</button></div>
+      <div class="phones">
+        <div>
+          <p class="cap">The coach’s phone</p>
+          <div class="phone"><div class="screen gs">
+            <div class="gs-body" id="coach" tabindex="0" role="region" aria-label="Coach’s phone"></div>
+            <div class="gs-foot" id="coachFoot" hidden></div>
+          </div></div>
+        </div>
+        <div>
+          <p class="cap">A parent’s phone</p>
+          <div class="phone"><div class="screen gs"><div class="gs-body" id="family" tabindex="0" role="region" aria-label="Parent’s phone"></div></div></div>
+        </div>
+      </div>
+      <div class="move"><button class="btn" id="moveBtn" type="button" disabled>Move a game on the tournament site</button></div>
+    </div>
+    <div class="grid g3">
+      <div class="why"><b>A missing time stays missing</b>AI never guesses. A game with no time is left out, and the coach is told why.</div>
+      <div class="why"><b>Removing is as easy as adding</b>If AI picks up the wrong game, one tap takes it off before anyone sees it.</div>
+      <div class="why"><b>Game day has a cutoff</b>The app rechecks the page in the morning and two hours before a game. Inside the last hour, nothing changes by itself.</div>
+    </div>
+  </section>
+
+  <section id="gym">
+    <p class="kicker">Decision two</p>
+    <h2>One gym a day</h2>
+    <p class="lead">Some players are on two teams, and their games can clash. My first rule allowed a change of gym with 60 minutes in between, and its parts disagreed with each other. I replaced it with one line a parent can repeat, then let plain code work out the day. There is no AI in this part.</p>
+    <div class="demo">
+      <div class="demo-top"><b>Plan Avery’s Saturday</b></div>
+      <div class="ctl">
+        <div><p id="l1">Home team</p><div class="seg" role="group" aria-labelledby="l1" id="home"><button type="button" data-v="Blue" aria-pressed="true">Blue</button><button type="button" data-v="Gold" aria-pressed="false">Gold</button></div></div>
+        <div><p id="l2">Where the teams play</p><div class="seg" role="group" aria-labelledby="l2" id="where"><button type="button" data-v="same" aria-pressed="true">Same gym</button><button type="button" data-v="diff" aria-pressed="false">Different gyms</button></div></div>
+      </div>
+      <div class="plan">
+        <div class="box" style="padding:4px 0" id="planList"></div>
+        <div class="stack">
+          <div class="box gs" style="background:#dbe6fd;border-color:#dbe6fd"><h3>The one message the family gets</h3><p id="planMsg" style="color:#111"></p></div>
+          <div class="why"><b>Why not a smart planner</b>A planner can find a cleverer day, but a parent can’t check it. A rule they know in advance beats a better answer they can’t explain.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="audit">
+    <p class="kicker">Decision three</p>
+    <h2>An audit that found a hard truth</h2>
+    <div class="grid g2 split" style="align-items:start">
+      <div>
+        <p class="lead">Coaches can send drills home as homework. I had the feature audited end to end, screens and delivery, and found that 8 of 10 alerts had reached no phone.</p>
+        <p class="lead">The coach’s report could call a player behind when the family had never been told. The problem was reach, not the feature.</p>
+      </div>
+      <div class="box">
+        <div class="dots" role="img" aria-label="2 of 10 alerts reached a phone"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h3>2 of 10 alerts reached a phone</h3>
+        <p>One day of homework, December 2026</p>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="why"><b>Email as the backup</b>A parent with no working phone alerts now gets one email per batch, with a link that opens without a password.</div>
+      <div class="why"><b>“Not seen yet” is its own answer</b>Coaches can now tell a family that never saw a drill from a player who hasn’t started it.</div>
+    </div>
+  </section>
+
+  <section id="safe">
+    <h2>Safe for kids, careful with money</h2>
+    <div class="grid g2">
+      <div class="box"><h3>Staff post, families read</h3><p>There is no parent group chat. A family’s questions go to a private thread with the coaches.</p></div>
+      <div class="box"><h3>Reports go to the right person</h3><p>Any parent can report a message. A report about a coach goes to the director, never back to that coach.</p></div>
+      <div class="box"><h3>Prices live on the server</h3><p>The page can’t change what a family owes, because the amount is set where the page can’t reach it.</p></div>
+      <div class="box"><h3>Two children, both bills</h3><p>A parent with two players sees both balances and can pay both.</p></div>
+    </div>
+  </section>
+
+  <section id="more">
+    <h2>What else runs on it</h2>
+    <ul class="list">
+      <li><b>Forms</b> signed on a phone</li>
+      <li><b>Fundraising</b> with a page for each player, card payments and receipts</li>
+      <li><b>Practice planner</b> and drills library</li>
+      <li><b>The Wall</b> for team photos</li>
+      <li><b>Bench assistant</b> that answers from the playbook first, in testing</li>
+      <li><b>Offline use</b> for gyms with no signal</li>
+      <li><b>Admin tools</b> for rosters, dues, documents and uniforms</li>
+    </ul>
+  </section>
+
+  <section id="build">
+    <h2>How I build with AI agents</h2>
+    <p class="lead">I don’t claim the code was typed by hand. My work is deciding what to build, designing it, setting the rules and judging the result.</p>
+    <ol class="steps">
+      <li><h3>Sketch the options</h3><p>I compare rough layouts and pick one before any styling.</p></li>
+      <li><h3>Write the decision down</h3><p>Each feature has a plain document that says what it does and what it must never do.</p></li>
+      <li><h3>Direct the build</h3><p>Agents work from that document, one piece at a time.</p></li>
+      <li><h3>Test with made-up families</h3><p>Checks run on fictional records, so testing never sends a real family an alert.</p></li>
+    </ol>
+    <p class="small">React Native and Expo, React and vanilla JavaScript, Supabase, Stripe, Resend, Vercel.</p>
+  </section>
+
+  <section id="live">
+    <h2>Where it is today</h2>
+    <div class="nums">
+      <div><b>4</b><span>active teams</span></div>
+      <div><b>39</b><span>athletes</span></div>
+      <div><b>134</b><span>forms signed online</span></div>
+      <div><b>50+</b><span>app screens</span></div>
+    </div>
+    <p class="small">Counted December 23, 2026.</p>
+  </section>
+
+  <div class="end">
+    <h2>See the other product I run</h2>
+    <p>Lifted is a Bible and music app, and the clearest look at how I turn taste into rules that AI agents can follow.</p>
+    <div class="btns"><a class="btn" href="case-lifted.html">Read the Lifted case study</a><a class="btn ghost" href="index.html#contact">Get in touch</a></div>
+  </div>
+</main>
+  <footer><span>Designed by Scott Jewell. Fictional data throughout.</span><a href="index.html">Back to the portfolio</a></footer>
+</div>
+<div class="sr" role="status" aria-live="polite" id="say"></div>
+<script src="assets/playboard.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  var say=function(t){$('say').textContent=t;};
+
+  /* Play board */
+  var BN=[['Step 1: Screen','5 comes up and sets it for 1.'],['Step 2: Drive, roll, replace','1 turns the corner, 5 rolls to the rim and 3 fills the top.'],['Step 3: Kick','1 kicks it back to 3 for the open jumper.']],lastStep=-1,mode='coach';
+  var pb=PlayBoard($('court'),{dark:true,fire:true,auto:true,loop:true,label:'Half court. Five players run a play called Square: Flow against five defenders.',on:function(x){
+    if(mode!=='coach')return;$('scrub').value=x.t;if(x.step!==lastStep){lastStep=x.step;$('bnow').innerHTML='<b>'+BN[x.step][0]+'</b>'+BN[x.step][1];}
+    var w=x.on?'Pause':'Run the play';if($('bgo').textContent!==w)$('bgo').textContent=w;}});
+  function setMode(m){
+    mode=m;lastStep=-1;$('scrub').hidden=m==='player';$('bfire').hidden=m==='player';$('court').classList.toggle('quiz',m==='player');
+    $('bmode').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===m));});
+    if(m==='player'){pb.quiz(true);$('bnow').innerHTML='<b>You are 3. Where do you go?</b>5 set the screen and 1 is driving right. Drag your 3 to the spot, or tap the court.';$('bgo').textContent='Check my spot';$('court').tabIndex=0;$('court').setAttribute('role','group');$('court').setAttribute('aria-label','Your spot on the court. Move with the arrow keys, then choose Check my spot.');}
+    else{pb.quiz(false);pb.seek(0);['tabindex','role','aria-label'].forEach(function(a){$('court').removeAttribute(a);});}
+  }
+  $('bmode').querySelectorAll('button').forEach(function(b){b.onclick=function(){setMode(b.dataset.v);if(mode==='coach')pb.play();};});
+  $('bgo').onclick=function(){
+    if(mode==='coach'){pb.on()?pb.pause():pb.play();return;}
+    if($('bgo').textContent==='Watch it'){setMode('coach');pb.play();return;}
+    var ok=pb.check();$('bnow').innerHTML=ok?'<b>Right spot</b>You fill the top, so 1 can kick it back to you for the open jumper.':'<b>Not quite</b>The dashed ring is your spot. When 1 drives, 3 fills the top he left.';
+    say($('bnow').textContent);$('bgo').textContent='Watch it';
+  };
+  $('scrub').oninput=function(){pb.seek(+this.value);};
+  $('bfire').onclick=function(){var v=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',String(v));pb.fire(v);};
+  var wood=false;$('bfloor').onclick=function(){wood=!wood;pb.theme(!wood);this.textContent=wood?'Team Black floor':'Wood floor';};
+  var drag=false,ct=$('court');
+  function mv(e){var p=pb.point(e);pb.move(p[0],p[1]);if($('bgo').textContent!=='Check my spot')setAgain();}
+  function setAgain(){$('bgo').textContent='Check my spot';}
+  ct.addEventListener('pointerdown',function(e){if(mode!=='player')return;drag=true;ct.setPointerCapture(e.pointerId);mv(e);});
+  ct.addEventListener('pointermove',function(e){if(drag)mv(e);});
+  ['pointerup','pointercancel'].forEach(function(n){ct.addEventListener(n,function(){drag=false;});});
+  ct.addEventListener('touchmove',function(e){if(drag&&mode==='player')e.preventDefault();},{passive:false});
+  ct.addEventListener('keydown',function(e){var d={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-14],ArrowDown:[0,14]}[e.key];if(!d||mode!=='player')return;e.preventDefault();var p=pb.spot();pb.move(p[0]+d[0],p[1]+d[1]);setAgain();});
+
+  /* Link to family */
+  var ALL=[
+    {id:1,day:'Sat, Jan 9',time:'10:00 am',vs:'Comets',court:'Court 2'},
+    {id:2,day:'Sat, Jan 9',time:'1:30 pm',vs:'Rockets',court:'Court 1'},
+    {id:3,day:'Sun, Jan 10',time:'9:00 am',vs:'Meteors',court:'Court 3'}
+  ];
+  var step,games,added,answers,moved;
+  function start(){step='link';games=ALL.map(function(g){return Object.assign({},g);});added=false;answers={};moved=null;draw();}
+  function count(n){return n+(n===1?' game':' games');}
+  function coach(){
+    var c=$('coach'),f=$('coachFoot');f.hidden=true;
+    if(step==='link'||step==='busy'){
+      c.innerHTML='<div class="gs-h">Add a tournament</div><label for="lnk">Link to the schedule</label><input id="lnk" readonly value="example.com/winter-classic"><label for="tm">Our team on the schedule</label><input id="tm" readonly value="Hawks Blue"><button class="gs-btn" id="readBtn" type="button"'+(step==='busy'?' aria-disabled="true">Reading the page':'>Read the schedule')+'</button>';
+      $('readBtn').onclick=function(){if(step!=='link')return;step='busy';draw();$('readBtn').focus({preventScroll:true});say('Reading the page');setTimeout(function(){if(step!=='busy')return;step='check';draw();c.focus({preventScroll:true});say('3 games found. The Sunday bracket game has no time yet, so it was left out.');},900);};
+    }else if(!added){
+      c.innerHTML='<div class="gs-h">Check the games</div><div class="gs-note">The Sunday bracket game has no time yet, so it was left out.</div><span class="lbl">'+count(games.length)+' for Hawks Blue</span><div class="gs-card">'+(games.length?games.map(function(g){return '<div class="gs-row"><div><b>'+g.day+', '+g.time+'</b>vs '+g.vs+'<br><small>'+g.court+'</small></div><button class="gs-x" type="button" data-x="'+g.id+'" aria-label="Remove the '+g.time+' game against '+g.vs+'">×</button></div>';}).join(''):'<div class="gs-row"><div>No games left to add</div></div>')+'</div>';
+      f.hidden=false;f.innerHTML='<button class="gs-btn" id="addBtn" type="button"'+(games.length?'':' disabled')+'>Add '+count(games.length)+'</button>Families see nothing until you tap this';
+      c.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){games=games.filter(function(g){return g.id!=b.dataset.x;});draw();c.focus({preventScroll:true});say('Game removed, '+count(games.length)+' left');};});
+      $('addBtn').onclick=function(){added=true;draw();c.focus({preventScroll:true});say(count(games.length)+' added. They are now on the parent’s phone.');};
+    }else{
+      c.innerHTML='<div class="gs-h">Winter Classic</div><div class="gs-note">'+count(games.length)+' on the team calendar. The app will recheck the page on game day.</div><span class="lbl">Avery’s answers</span><div class="gs-card">'+games.map(function(g){return '<div class="gs-row"><div><b>'+g.day+', '+g.time+'</b>vs '+g.vs+'</div><span class="chip" style="margin-right:10px">'+(answers[g.id]||'No answer')+'</span></div>';}).join('')+'</div>';
+    }
+  }
+  function family(){
+    var h='<div class="gs-h">Schedule</div>';
+    if(!added){h+='<div class="gs-empty">No games yet. They show up here once the coach adds them.</div>';}
+    else{
+      if(moved)h+='<div class="gs-post"><b>Godspeed Assistant</b>The '+moved.was+' game against '+moved.vs+' is now at '+moved.now+' on '+moved.court+'. The calendar has the new details.</div>';
+      var d='';games.forEach(function(g){
+        if(g.day!==d){d=g.day;h+='<div class="gs-day">'+d+'</div>';}
+        h+='<div class="gs-game'+(moved&&moved.id===g.id?' moved':'')+'"><b>'+g.time+' vs '+g.vs+'</b><span>Winter Classic · '+g.court+'</span><div class="gs-ans" role="group" aria-label="Is Avery playing at '+g.time+'?">'+['Playing','Out'].map(function(a){return '<button type="button" data-g="'+g.id+'" data-a="'+a+'" aria-pressed="'+(answers[g.id]===a)+'">'+a+'</button>';}).join('')+'</div></div>';
+      });
+    }
+    var el=$('family'),y=el.scrollTop;el.innerHTML=h;el.scrollTop=y;
+    el.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){answers[b.dataset.g]=b.dataset.a;draw();var n=el.querySelector('[data-g="'+b.dataset.g+'"][data-a="'+b.dataset.a+'"]');if(n)n.focus({preventScroll:true});say('Answer sent to the coach: '+b.dataset.a);};});
+  }
+  function draw(){coach();family();$('moveBtn').disabled=!added||!!moved;$('moveBtn').textContent=moved?'Families have the new time':(added?'Move a game on the tournament site':'Add the games first, then move one');}
+  $('moveBtn').onclick=function(){
+    var g=games[0],to={1:['10:40 am','Court 4'],2:['2:10 pm','Court 4'],3:['9:40 am','Court 1']}[g.id];
+    moved={id:g.id,was:g.time,vs:g.vs,now:to[0],court:to[1]};g.time=to[0];g.court=to[1];draw();$('family').scrollTop=0;
+    say('The '+moved.was+' game moved to '+moved.now+'. The parent’s schedule and a team post both updated.');
+  };
+  $('flowReset').onclick=function(){start();say('Demo reset');};
+  start();
+
+  /* One gym a day */
+  var DAY=[{t:'Blue',s:540,e:600,l:'9:00 am'},{t:'Gold',s:570,e:630,l:'9:30 am'},{t:'Blue',s:720,e:780,l:'12:00 pm'},{t:'Gold',s:810,e:870,l:'1:30 pm'}];
+  var home='Blue',where='same';
+  function plan(quiet){
+    var mine=DAY.filter(function(g){return g.t===home;}),n=0,times=[];
+    $('planList').innerHTML=DAY.map(function(g){
+      var on,why;
+      if(g.t===home){on=true;why='Home team game';}
+      else if(where==='diff'){on=false;why='Different gym today';}
+      else{on=!mine.some(function(m){return g.s<m.e&&m.s<g.e;});why=on?'Same gym, no overlap':'Overlaps a home team game';}
+      if(on){n++;times.push(g.l+' with '+g.t);}
+      return '<div class="pr'+(on?'':' off')+'"><time>'+g.l+'</time><div><b>'+g.t+'</b><small>'+why+'</small></div><span class="chip">'+(on?'Playing':'Not playing')+'</span></div>';
+    }).join('');
+    $('planMsg').textContent='Avery plays these '+n+' games on Saturday: '+times.join(', ')+'.';
+    if(!quiet)say($('planMsg').textContent);
+  }
+  function seg(id,set){$(id).querySelectorAll('button').forEach(function(b){b.onclick=function(){$(id).querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});set(b.dataset.v);plan();};});}
+  seg('home',function(v){home=v;});seg('where',function(v){where=v;});plan(true);
+})();
+</script>
+</body>
+</html>

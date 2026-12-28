@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lifted · Scott Jewell</title>
+<meta name="description" content="A Bible and music app that opens with a plain answer and keeps the depth one tap down. Designed by Scott Jewell, built by directing AI coding agents.">
+<link rel="canonical" href="https://scottjewell.app/case-lifted">
+<meta property="og:title" content="Lifted, a case study by Scott Jewell">
+<meta property="og:description" content="Plain answer first, depth one tap down, and design rules AI agents can follow. Try the working demos.">
+<meta property="og:url" content="https://scottjewell.app/case-lifted">
+<meta property="og:image" content="https://scottjewell.app/assets/og-card.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/case-product.css">
+<style>
+  .lf{font-family:"Schibsted Grotesk",-apple-system,sans-serif;background:#F5F5F2;color:#0A0A0F}
+  .lf-bar{flex:none;height:78px;padding:26px 18px 0;display:flex;align-items:center;justify-content:space-between;background:#F5F5F2;border-bottom:1px solid #DEDED9;position:relative;z-index:3}
+  .lf-logo{font-family:Anton,Impact,sans-serif;font-size:23px;letter-spacing:.01em;line-height:1}
+  .lf-where{border:0;background:none;min-height:44px;font-size:18px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+  .lf-where em{font-style:normal;font-weight:500;color:#5E5E64;font-size:16px}
+  .lf-body{flex:1;overflow-y:auto;padding:22px 18px 40px;font-size:17.5px;line-height:1.72;position:relative}
+  .lf-title{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:50px;line-height:1.05;margin-bottom:16px;font-weight:400}
+  .lf-body p{margin-bottom:12px}
+  .lf sup{font-size:12px;font-weight:700;color:#5E5E64;margin-right:4px;line-height:0}
+  .vdot{border:0;background:#E3E7FF;color:#1F38D6;border-radius:999px;font-size:14px;font-weight:700;min-width:44px;height:32px;margin-right:6px;padding:0 10px;position:relative}
+  .vdot::after{content:"";position:absolute;inset:-6px 0}
+  .vdot:hover{background:#CBD3FF}
+  .sheet{position:absolute;inset:78px 0 0;background:#fff;z-index:2;overflow-y:auto;padding:18px 18px 30px;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+  @keyframes up{from{transform:translateY(40px);opacity:0}}
+  .sheet-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#5E5E64;font-weight:500}
+  .close{width:44px;height:44px;border-radius:50%;border:0;background:#F0F0EC;font-size:22px;line-height:1}
+  .sheet h4{font-size:15px;font-weight:700;margin-top:10px;color:#1F38D6}
+  .sheet .key{font-size:23px;line-height:1.27;font-weight:700;letter-spacing:-.01em;margin:6px 0 14px}
+  .sheet p{font-size:16px;line-height:1.55;margin-bottom:10px}
+  .deep{border-top:1px solid #E2E2DD}
+  .deep:last-child{border-bottom:1px solid #E2E2DD}
+  .deep summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:700;cursor:pointer;list-style:none}
+  .deep summary::-webkit-details-marker{display:none}
+  .deep summary::after{content:"+";font-size:22px;font-weight:500;color:#2D4BFF}
+  .deep[open] summary::after{content:"–"}
+  .heb{color:#2D4BFF;font-size:28px;font-weight:700}
+  .chs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+  .chs button{min-height:52px;border-radius:12px;border:0;background:#F0F0EC;font-size:17px;font-weight:700}
+  .chs button:hover{background:#E1E1DB}.chs button[aria-current]{background:#0A0A0F;color:#fff}
+  .pill{position:absolute;top:88px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #DEDED9;border-radius:999px;padding:6px 18px;font-weight:700;font-size:15px;z-index:2;opacity:0;transition:opacity .3s;pointer-events:none}
+  .pill.on{opacity:1}
+  .split{display:grid;grid-template-columns:348px minmax(0,1fr);gap:46px;align-items:center}
+  .split>*{min-width:0}
+  .opt-note{margin-top:20px;min-height:124px}.opt-note h3{font-size:19px;margin-bottom:6px}.opt-note p{color:var(--ink-2);font-size:16px}
+  .rules{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+  .rules>*{min-width:0}
+  .rl{display:flex;gap:14px;align-items:flex-start;padding:15px 18px;border-top:1px solid var(--line);cursor:pointer;min-height:64px}
+  .rl:first-child{border-top:0}
+  .rl input{width:22px;height:22px;margin-top:2px;accent-color:#0C0C0D;flex:none}
+  .rl b{display:block;font-size:15px}.rl span span{font-size:14px;color:var(--ink-2)}
+  .out{list-style:none;padding:6px 18px}
+  .out li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink-2)}
+  .out li:first-child{border-top:0}.out b{color:var(--ink);display:block}
+  .mk{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #8A8A90;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink)}
+  .mk.ok{background:#2D4BFF;border-color:#2D4BFF;color:#fff}.mk.no{background:#0C0C0D;border-color:#0C0C0D;color:#fff}
+  .stage{position:relative;height:216px;border-radius:16px;overflow:hidden;border:1px solid var(--line);padding:18px;margin-bottom:14px}
+  .stage p{font-size:16.5px;line-height:1.6;margin-top:40px}.stage mark{background:#FFE55C;color:inherit;border-radius:4px;padding:2px 4px}
+  .bar{position:absolute;left:18px;bottom:16px;display:flex;gap:9px;background:#fff;border-radius:999px;padding:9px 13px;border:1px solid #DEDED9;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+  .bar i{width:26px;height:26px;border-radius:50%}
+  .stage.css .bar{transform:translateY(90px)}
+  .toast{position:absolute;left:18px;top:14px;background:#0A0A0F;color:#fff;border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700}
+  .ad{position:absolute;right:18px;bottom:16px;background:#fff;border:1px solid #8A8A90;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700}
+  .grade{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:26px;align-items:center}
+  textarea{width:100%;min-height:108px;border:1px solid #8A8A90;border-radius:14px;padding:14px;font-size:17px;line-height:1.5;resize:vertical;background:#fff}
+  .gr b{display:block;font-family:var(--display);font-weight:500;font-size:60px;line-height:1;letter-spacing:-.03em}
+  .gr span{font-size:14.5px;color:var(--ink-2)}
+  .try{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .lstage{margin-top:46px;border-radius:28px;background:#C8B6FF;overflow:hidden;height:640px;position:relative}
+  .lstage img{position:absolute;width:290px;height:auto;border-radius:38px;border:8px solid #0A0A0F;left:50%;top:56px;transform:translateX(var(--x)) translateY(var(--y)) rotate(var(--r))}
+  .posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+  .posters img,.caps img{display:block;width:100%;height:auto;border-radius:20px}.posters img{border-radius:9.5%/10.4%}
+  .stick{margin-top:34px;background:#0A0A0F;border-radius:28px;padding:30px;overflow-x:auto}
+  .stick img{display:block;width:100%;min-width:760px;height:auto}
+  .caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
+  .swipe{display:none;font-size:13.5px;color:var(--muted);margin-top:14px}
+  @media(max-width:900px){.swipe{display:block}.lstage{height:540px}.lstage img{width:230px;border-radius:32px;top:44px}.lstage .far{display:none}}
+  @media(max-width:600px){.posters{grid-template-columns:minmax(0,1fr)}.caps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lstage{height:470px}.lstage img{width:200px;top:36px}.stick{padding:18px}}
+  @media(max-width:900px){.split,.rules{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:600px){.grade{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scott Jewell</a>
+    <span class="tag">Screens from the live app, demos rebuilt here</span>
+  </div>
+<main>
+  <header class="hero">
+    <p class="kicker">Bible and music · Web and iPhone · Founder</p>
+    <h1>As deep as you want, one plain line first</h1>
+    <p class="sub">Lifted is a Bible and music app. Every answer opens with one plain line, and the history, Hebrew and Greek wait one tap below. I designed it and directed AI coding agents to build it, from idea to the App Store in about two months.</p>
+    <div class="btns">
+      <a class="btn" href="https://apps.apple.com/us/app/lifted-bible-music/id6825108404">See it on the App Store</a>
+      <a class="btn ghost" href="https://lifted.fm">Visit lifted.fm</a>
+    </div>
+  </header>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Founder, product designer</dd></div>
+    <div><dt>Timeline</dt><dd>October 2026 to present</dd></div>
+    <div><dt>Platforms</dt><dd>Web, iPhone</dd></div>
+    <div><dt>iPhone app</dt><dd>Live since December 8, 2026</dd></div>
+  </dl>
+
+  <div class="lstage">
+    <img src="assets/case/lifted/loyal-love.webp" width="640" height="1392" alt="Word study for loyal love, with the Hebrew word chesed in blue" class="far" style="--x:-198%;--y:70px;--r:-7deg">
+    <img src="assets/case/lifted/life-areas.webp" width="640" height="1392" alt="Lessons in six bright colors" class="far" style="--x:98%;--y:70px;--r:7deg">
+    <img src="assets/case/lifted/games.webp" width="640" height="1392" alt="The games page in lilac, orange and blue" style="--x:-128%;--y:28px;--r:-3.5deg">
+    <img src="assets/case/lifted/today.webp" width="640" height="1392" alt="The Today page, opening on a verse in yellow" style="--x:28%;--y:28px;--r:3.5deg">
+    <img src="assets/case/lifted/dry-ground.webp" width="640" height="1392" alt="A runner game between two walls of water, collecting the words of a verse" style="--x:-50%;--y:0px;--r:0deg">
+  </div>
+
+  <section id="look">
+    <h2>A Bible app that looks like a poster</h2>
+    <p class="lead">I wanted a Bible app with the energy of posters and streetwear. Each screen gets one loud voice, and everything else stays in plain type.</p>
+    <div class="posters">
+      <img src="assets/case/lifted/hear-it.webp" width="640" height="586" loading="lazy" alt="Orange welcome poster that reads Hear it, with a sound wave">
+      <img src="assets/case/lifted/dig-in.webp" width="640" height="586" loading="lazy" alt="Blue welcome poster that reads Dig in, with a verse and a blue dot to tap">
+      <img src="assets/case/lifted/defend-it.webp" width="640" height="586" loading="lazy" alt="Lilac welcome poster that reads Defend it, with a 60 second timer">
+    </div>
+  </section>
+
+  <section id="play">
+    <h2>Games you play with a verse</h2>
+    <p class="lead">Memorizing is hard to start and easy to quit. Each game puts the verse in your hands, so repeating it feels like playing.</p>
+    <p class="swipe">Swipe to see them all</p>
+    <div class="shots s3">
+      <figure class="shot"><img src="assets/case/lifted/dry-ground.webp" width="640" height="1392" loading="lazy" alt="Dry Ground: a path between walls of water, with a yellow word tag to catch"><figcaption><b>Dry Ground</b>Run between the walls of water and catch the verse, one word at a time.</figcaption></figure>
+      <figure class="shot"><img src="assets/case/lifted/five-stones.webp" width="640" height="1392" loading="lazy" alt="Five Stones: a black stone aimed at three answers on mint"><figcaption><b>Five Stones</b>Pull back, aim, and the answer you hit is your answer.</figcaption></figure>
+      <figure class="shot"><img src="assets/case/lifted/rise-up.webp" width="640" height="1392" loading="lazy" alt="Rise Up and Build: an orange stone sliding above a wall on yellow"><figcaption><b>Rise Up and Build</b>Drop each stone on the wall, one word of the verse per stone.</figcaption></figure>
+      <figure class="shot"><img src="assets/case/lifted/set-the-camp.webp" width="640" height="1392" loading="lazy" alt="Set the Camp: a blue board around the tent, with colored tribe tiles"><figcaption><b>Set the Camp</b>A logic puzzle, solved with clues taken from scripture.</figcaption></figure>
+      <figure class="shot"><img src="assets/case/lifted/their-move.webp" width="640" height="1392" loading="lazy" alt="Their Move: a card asks whether to bow to the gold statue"><figcaption><b>Their Move</b>Guess what they did, then see what really happened.</figcaption></figure>
+      <figure class="shot"><img src="assets/case/lifted/covers.webp" width="640" height="1392" loading="lazy" alt="Rows of colorful game covers on black"><figcaption><b>A shelf of covers</b>Quick games, verse packs and a row for a hard day.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="depth">
+    <h2>Depth that is good to look at</h2>
+    <p class="lead">Hebrew is always blue. A verse gets one color block. The big type carries the idea, so a hard subject still reads in one glance.</p>
+    <p class="swipe">Swipe to see them all</p>
+    <div class="shots">
+      <figure class="shot"><img src="assets/case/lifted/loyal-love.webp" width="640" height="1392" loading="lazy" alt="Word study: Loyal love, chesed in Hebrew, with a chart of where it is used"><figcaption><b>One word, all the way down</b>The meaning, how to say it, and every book that uses it.</figcaption></figure>
+      <figure class="shot"><img src="assets/case/lifted/dig.webp" width="640" height="1392" loading="lazy" alt="Article: What does Good News mean, and why start a book with it?"><figcaption><b>Dig deeper</b>The answer comes first, with the history under it.</figcaption></figure>
+      <figure class="shot"><img src="assets/case/lifted/shema.webp" width="640" height="1392" loading="lazy" alt="Course unit: The Shema, with Hear, O Israel on yellow"><figcaption><b>Courses</b>Read a unit, then defend it out loud.</figcaption></figure>
+      <figure class="shot"><img src="assets/case/lifted/life-areas.webp" width="640" height="1392" loading="lazy" alt="Six lesson areas in yellow, lilac, pink, blue, black and deep blue"><figcaption><b>Lessons by life area</b>Six colors, so you find your place again by sight.</figcaption></figure>
+      <figure class="shot"><img src="assets/case/lifted/today.webp" width="640" height="1392" loading="lazy" alt="Today: a Christmas verse on yellow with a question below"><figcaption><b>Today</b>One verse, one question and one thing to rethink.</figcaption></figure>
+      <figure class="shot"><img src="assets/case/lifted/stage.webp" width="640" height="1392" loading="lazy" alt="Music page: large lyrics on a full orange stage"><figcaption><b>Music</b>The lyrics fill the screen, and each song links to its verse.</figcaption></figure>
+      <figure class="shot"><img src="assets/case/lifted/paths.webp" width="640" height="1392" loading="lazy" alt="How do you meet God in the Word? Maker, Digger, Teacher or Listener"><figcaption><b>Pick your path</b>Four kinds of reader, named the way people describe themselves.</figcaption></figure>
+      <figure class="shot"><img src="assets/case/lifted/defend.webp" width="640" height="1392" loading="lazy" alt="Defend it: Should I protect my peace by cutting off toxic people?"><figcaption><b>Defend it</b>Answer a real question in your own words, in one minute.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="stickers">
+    <h2>Stickers for the verses you love</h2>
+    <p class="lead">Readers can put stickers on a chapter. They had to be good enough to want on a water bottle.</p>
+    <div class="stick" tabindex="0" role="region" aria-label="Sticker sheet, scrolls sideways on a phone"><img src="assets/case/lifted/stickers.webp" width="1312" height="620" loading="lazy" alt="Twenty-four stickers, among them Be still, Joy comes in the morning, Grace grace grace, He is risen and Amen"></div>
+    <div class="caps">
+      <img src="assets/case/lifted/cap-1.webp" width="560" height="700" loading="lazy" alt="Illustration of a woman in a cap that reads Pray first">
+      <img src="assets/case/lifted/cap-2.webp" width="560" height="700" loading="lazy" alt="Illustration of a woman in a cap that reads He knows">
+      <img src="assets/case/lifted/cap-3.webp" width="560" height="700" loading="lazy" alt="Illustration of a woman in a cap that reads Chosen">
+      <img src="assets/case/lifted/cap-4.webp" width="560" height="700" loading="lazy" alt="Illustration of a woman in a cap that reads Trust Him">
+    </div>
+  </section>
+
+  <section id="answer">
+    <p class="kicker">Decision one</p>
+    <h2>Plain answer first</h2>
+    <p class="lead">Bible apps can feel dense. The usual fix is to cut the depth. I kept the depth and changed the order, so a reader who stops after one line still has the point.</p>
+    <div class="demo">
+      <div class="split">
+        <div class="phone"><div class="screen lf" id="p1">
+          <div class="lf-bar"><span class="lf-logo">LIFTED</span></div>
+          <div class="lf-body" tabindex="0" role="region" aria-label="John 3 in the reader">
+            <div class="lf-title">John 3</div>
+            <p><sup>1</sup>Now there was a man of the Pharisees named Nicodemus, a leader of the Jews.</p>
+            <p><button class="vdot" type="button" id="v3" aria-label="Verse 3, open the answer">3</button>Jesus replied, “Truly, truly, I tell you, no one can see the kingdom of God unless he is born again.”</p>
+            <p><sup>4</sup>“How can a man be born when he is old?” Nicodemus asked.</p>
+          </div>
+          <div class="sheet" id="ans" hidden tabindex="-1" role="region" aria-label="Answer for John 3:3">
+            <div class="sheet-top"><span>John 3:3</span><button class="close" type="button" id="ansX" aria-label="Close the answer">×</button></div>
+            <h4>What does “born again” mean?</h4>
+            <div class="key">Being born again means God gives you a new life by His Spirit</div>
+            <p>No one can earn it. It is a gift, like being born the first time.</p>
+            <details class="deep"><summary>The world behind it</summary><p>Long before Jesus, Ezekiel said God would wash His people clean and give them a new heart. Nicodemus taught in Israel, so Jesus was pointing him back to a promise from his own scriptures.</p></details>
+            <details class="deep"><summary>The Greek word</summary><p>The word is <i lang="grc-Latn">anothen</i>. It can mean again, and it can mean from above. Nicodemus heard the first one, and Jesus meant both.</p></details>
+            <details class="deep"><summary>The Hebrew root</summary><p><span class="heb" lang="he" dir="rtl">רוּחַ</span></p><p><i lang="he-Latn">Ruach</i> is the word for wind, breath and spirit. That is why Jesus talks about the wind right after He talks about the Spirit.</p></details>
+          </div>
+        </div></div>
+        <div class="stack">
+          <div><h3 style="font-size:19px;margin-bottom:6px">Tap the blue verse number</h3><p class="lead">One tap opens the answer itself, never a list of results to pick from. Open a section for the depth.</p></div>
+          <div class="why"><b>One mark per verse</b>Every layer lives behind the verse number, so the page stays quiet enough to read.</div>
+          <div class="why"><b>Blue has one job</b>Blue means there is something to learn. It is never used as decoration.</div>
+        </div>
+      </div>
+      <p class="small">Answer shortened from the live one. Scripture is the Berean Standard Bible, public domain.</p>
+    </div>
+  </section>
+
+  <section id="where">
+    <p class="kicker">Decision two</p>
+    <h2>Where am I?</h2>
+    <p class="lead">When you scrolled down a chapter, its title scrolled away too. By verse 16, nothing on the screen said John 3. I sketched three ways to fix it, and all three work here.</p>
+    <div class="demo">
+      <div class="split">
+        <div class="phone"><div class="screen lf" id="p2">
+          <div class="lf-bar"><span class="lf-logo" id="wLogo">LIFTED</span><button class="lf-where" id="wBtn" type="button" hidden aria-expanded="false"><span id="wTxt">John 3</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <div class="pill" id="wPill" aria-hidden="true">John 3</div>
+          <div class="lf-body" id="wBody" tabindex="0" role="region" aria-label="John 3, scroll to read"></div>
+          <div class="sheet" id="wSheet" hidden tabindex="-1" role="region" aria-label="Chapters in John">
+            <div class="sheet-top"><span>Go to</span><button class="close" type="button" id="wX" aria-label="Close chapters">×</button></div>
+            <div class="key">John</div><div class="chs" id="wChs"></div>
+          </div>
+        </div></div>
+        <div>
+          <div class="seg" role="group" aria-label="Pick a sketch" id="wSeg"><button type="button" data-v="A" aria-pressed="true">Option A</button><button type="button" data-v="B" aria-pressed="false">Option B</button><button type="button" data-v="C" aria-pressed="false">Option C</button></div>
+          <div class="opt-note" id="wNote" aria-live="polite"></div>
+          <button class="btn ghost" type="button" id="wJump">Scroll to verse 16</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <p class="kicker">Decision three</p>
+    <h2>Taste, written as rules agents can follow</h2>
+    <p class="lead">AI agents build fast, and they will happily build the wrong thing fast. So I wrote my design decisions into a rulebook every agent reads first, then backed the costly ones with checks that run before a release.</p>
+    <p class="lead">One rule came from a real mistake. A style meant for the store also reached the Bible, and it pushed the highlight colors off the screen for four days. Now a check looks for that exact kind of clash and stops the release.</p>
+    <div class="demo" id="lab">
+      <div class="demo-top"><b>Break a rule, then try to ship</b><button class="reset" type="button" id="labReset">Start over</button></div>
+      <div class="rules">
+        <div>
+          <div class="stage lf" id="stage">
+            <p>For God so loved the world that <mark>He gave His one and only Son</mark></p>
+            <div class="bar" role="img" aria-label="Highlight colors"><i style="background:#FFE55C"></i><i style="background:#FF9BE8"></i><i style="background:#8A9BFF"></i><i style="background:#3DF2C0"></i></div>
+            <div class="toast" id="toast" hidden></div><div class="ad" id="ad" hidden>Unapproved sponsor</div>
+          </div>
+          <div class="box" style="padding:0" role="group" aria-label="Rules to break">
+            <label class="rl"><input type="checkbox" data-r="css"><span><b>Let a store style reach the Bible</b><span>Watch the highlight colors</span></span></label>
+            <label class="rl"><input type="checkbox" data-r="copy"><span><b>End a message with a period</b><span>Lifted’s short messages never do</span></span></label>
+            <label class="rl"><input type="checkbox" data-r="priv"><span><b>Leave someone’s email in a file</b><span>You can’t see this one on the screen</span></span></label>
+            <label class="rl"><input type="checkbox" data-r="ad"><span><b>Add a sponsor nobody approved</b><span>Sponsors need a yes first</span></span></label>
+          </div>
+        </div>
+        <div>
+          <button class="btn" type="button" id="run" style="width:100%;margin-bottom:14px">Run the checks and ship</button>
+          <div class="box" style="padding:0"><ul class="out" id="out"></ul></div>
+          <p class="small" id="verdict" role="status" style="font-size:15px;color:var(--ink)"></p>
+        </div>
+      </div>
+    </div>
+    <div class="demo">
+      <div class="demo-top"><b>Write a line and see its reading level</b></div>
+      <div class="grade">
+        <div><label class="sr" for="line">Your line</label><textarea id="line">Being born again means God gives you a new life by His Spirit.</textarea>
+          <div class="try"><button class="reset" type="button" data-t="Regeneration constitutes an instantaneous spiritual transformation, independent of any human contribution.">Try a hard one</button><button class="reset" type="button" data-t="Being born again means God gives you a new life by His Spirit.">Try the plain one</button></div></div>
+        <div class="gr"><b id="gNum">1.3</b><span id="gTxt"></span></div>
+      </div>
+      <p class="small">Lifted aims for grade 5.9 or lower. This uses the same Flesch-Kincaid formula as Lifted’s own checker, which skips quotes and names so accuracy is never punished.</p>
+    </div>
+  </section>
+
+  <section id="listen">
+    <h2>Lessons that need no hands</h2>
+    <p class="lead">Story lessons can be listened to while you drive or do the dishes, so the cards have to run themselves.</p>
+    <ol class="steps">
+      <li><h3>Cards move on</h3><p>When a card finishes reading, the next one starts.</p></li>
+      <li><h3>Questions wait</h3><p>A question stops and waits for your answer.</p></li>
+      <li><h3>The answer comes first</h3><p>You hear “Correct” or “Not quite”, then one line of why.</p></li>
+      <li><h3>Your place is kept</h3><p>Leave in the middle of a card and it picks up there.</p></li>
+    </ol>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy is part of the design</h2>
+    <div class="grid g2">
+      <div class="box"><h3>Notes and prayers</h3><p>They are encrypted per account, because people write things there they would not say out loud.</p></div>
+      <div class="box"><h3>Analytics</h3><p>Lifted counts that something happened. It never records what a person wrote.</p></div>
+    </div>
+  </section>
+
+  <section id="live">
+    <h2>Newly launched, with a lot inside</h2>
+    <p class="lead">Lifted is too new for me to claim results, so these numbers count what is in it, not who uses it.</p>
+    <div class="nums">
+      <div><b>1,738</b><span>verse answer pages</span></div>
+      <div><b>1,991</b><span>history notes, across all 66 books</span></div>
+      <div><b>63</b><span>story lessons</span></div>
+      <div><b>71</b><span>songs</span></div>
+    </div>
+    <p class="small">Counted December 23, 2026. Vanilla JavaScript, Vercel, Supabase, Stripe, Resend, and a Capacitor iPhone app with native Swift parts.</p>
+  </section>
+
+  <div class="end">
+    <h2>See the club that runs on my work</h2>
+    <p>Godspeed Basketball has families, coaches and payments, and a coach who checks everything AI suggests.</p>
+    <div class="btns"><a class="btn" href="case-godspeed.html">Read the Godspeed case study</a><a class="btn ghost" href="index.html#contact">Get in touch</a></div>
+  </div>
+</main>
+  <footer><span>Designed by Scott Jewell</span><a href="index.html">Back to the portfolio</a></footer>
+</div>
+<div class="sr" role="status" aria-live="polite" id="say"></div>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  var say=function(t){$('say').textContent=t;};
+  function sheet(el,open,back){el.hidden=!open;var b=el.parentNode.querySelector('.lf-body');b.inert=open;if(open){el.scrollTop=0;el.focus({preventScroll:true});}else if(back){back.focus({preventScroll:true});}}
+  function esc(el,close){el.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
+
+  /* Plain answer first */
+  var closeA=function(){sheet($('ans'),false,$('v3'));};
+  $('v3').onclick=function(){sheet($('ans'),true);};
+  $('ansX').onclick=closeA;esc($('ans'),closeA);
+
+  /* Where am I */
+  var V=["Now there was a man of the Pharisees named Nicodemus, a leader of the Jews.","He came to Jesus at night and said, “Rabbi, we know that You are a teacher who has come from God. For no one could perform the signs You are doing if God were not with him.”","Jesus replied, “Truly, truly, I tell you, no one can see the kingdom of God unless he is born again.”","“How can a man be born when he is old?” Nicodemus asked. “Can he enter his mother’s womb a second time to be born?”","Jesus answered, “Truly, truly, I tell you, no one can enter the kingdom of God unless he is born of water and the Spirit.","Flesh is born of flesh, but spirit is born of the Spirit.","Do not be amazed that I said, ‘You must be born again.’","The wind blows where it wishes. You hear its sound, but you do not know where it comes from or where it is going. So it is with everyone born of the Spirit.”","“How can this be?” Nicodemus asked.","“You are Israel’s teacher,” said Jesus, “and you do not understand these things?","Truly, truly, I tell you, we speak of what we know, and we testify to what we have seen, and yet you people do not accept our testimony.","If I have told you about earthly things and you do not believe, how will you believe if I tell you about heavenly things?","No one has ascended into heaven except the One who descended from heaven—the Son of Man.","Just as Moses lifted up the snake in the wilderness, so the Son of Man must be lifted up,","that everyone who believes in Him may have eternal life.","For God so loved the world that He gave His one and only Son, that everyone who believes in Him shall not perish but have eternal life.","For God did not send His Son into the world to condemn the world, but to save the world through Him.","Whoever believes in Him is not condemned, but whoever does not believe has already been condemned, because he has not believed in the name of God’s one and only Son.","And this is the verdict: The Light has come into the world, but men loved the darkness rather than the Light because their deeds were evil.","Everyone who does evil hates the Light, and does not come into the Light for fear that his deeds will be exposed.","But whoever practices the truth comes into the Light, so that it may be seen clearly that what he has done has been accomplished in God.”"];
+  var body=$('wBody'),opt='A',tm;
+  body.innerHTML='<div class="lf-title">John 3</div>'+V.map(function(t,i){return '<p data-n="'+(i+1)+'"><sup>'+(i+1)+'</sup>'+t+'</p>';}).join('');
+  var NOTE={A:['The top bar becomes John 3','The logo steps aside once the title scrolls off, and comes back at the top. Tap John 3 to jump to another chapter. No new button. This is the one I shipped, on December 22.'],
+    B:['The same, plus the verse','Handy for keeping your place, but the number keeps changing while you read. That is one more thing moving at the top of a quiet page.'],
+    C:['A small label while you scroll','The lightest touch. It fades out when you stop, so it is gone at the moment you look up to check.']};
+  function where(scrolling){
+    var past=body.scrollTop>64,top=past&&opt!=='C';
+    $('wLogo').hidden=top;$('wBtn').hidden=!top;
+    if(opt==='B'){var n=1,y=body.getBoundingClientRect().top+30;body.querySelectorAll('p').forEach(function(p){if(p.getBoundingClientRect().top<=y)n=+p.dataset.n;});$('wTxt').innerHTML='John 3 <em>· '+n+'</em>';}else{$('wTxt').textContent='John 3';}
+    $('wPill').classList.toggle('on',opt==='C'&&past&&!!scrolling);
+    if(opt==='C'&&scrolling){clearTimeout(tm);tm=setTimeout(function(){$('wPill').classList.remove('on');},1000);}
+  }
+  body.addEventListener('scroll',function(){where(true);});
+  function note(){$('wNote').innerHTML='<h3>'+NOTE[opt][0]+'</h3><p>'+NOTE[opt][1]+'</p>';}
+  $('wSeg').querySelectorAll('button').forEach(function(b){b.onclick=function(){opt=b.dataset.v;$('wSeg').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});sheet($('wSheet'),false);$('wBtn').setAttribute('aria-expanded','false');note();where(true);};});
+  $('wJump').onclick=function(){
+    var p=body.querySelector('[data-n="16"]'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    body.scrollTo({top:p.offsetTop-14,behavior:calm?'auto':'smooth'});
+  };
+  for(var i=1,h='';i<=21;i++)h+='<button type="button"'+(i===3?' aria-current="true"':'')+' aria-label="Chapter '+i+'">'+i+'</button>';
+  $('wChs').innerHTML=h;
+  function closeW(){sheet($('wSheet'),false);$('wBtn').setAttribute('aria-expanded','false');($('wBtn').hidden?body:$('wBtn')).focus({preventScroll:true});}
+  $('wBtn').onclick=function(){if(!$('wSheet').hidden){closeW();return;}sheet($('wSheet'),true);$('wBtn').setAttribute('aria-expanded','true');};
+  $('wX').onclick=closeW;esc($('wSheet'),closeW);
+  $('wChs').querySelectorAll('button').forEach(function(b,i){b.onclick=function(){if(i===2){body.scrollTop=0;closeW();}else{say('This demo holds John 3 only');$('wSheet').querySelector('.sheet-top span').textContent='This demo holds John 3 only';}};});
+  note();where();
+
+  /* Rules lab */
+  var CHECKS=[
+    ['css','Style check','No style reaches another feature','A store style also matches the highlight bar'],
+    ['copy','Copy check','Messages follow the copy rules','“Highlight saved.” ends with a period'],
+    ['priv','Privacy check','No private details in the files','An email address was found, and only the file and line are shown'],
+    ['ad','Sponsor check','Every sponsor is approved','This sponsor is not on the approved list']];
+  var broke={},ran=false,busy=0,boxes=$('lab').querySelectorAll('[data-r]');
+  function lab(){
+    $('stage').classList.toggle('css',!!broke.css);$('ad').hidden=!broke.ad;
+    $('toast').hidden=false;$('toast').textContent=broke.copy?'Highlight saved.':'Highlight saved';
+    $('out').innerHTML=CHECKS.map(function(c){var st=!ran?'':broke[c[0]]?'no':'ok';return '<li><span class="mk '+st+'" aria-hidden="true">'+(st==='ok'?'✓':st==='no'?'×':'')+'</span><span><b>'+c[1]+(st==='ok'?' passed':st==='no'?' stopped it':'')+'</b>'+(st==='no'?c[3]:c[2])+'</span></li>';}).join('');
+    var n=CHECKS.filter(function(c){return broke[c[0]];}).length;
+    $('verdict').textContent=!ran?'':n?'Not shipped. '+n+(n===1?' check':' checks')+' stopped the release.':'All four passed, so it ships.';
+  }
+  boxes.forEach(function(b){b.onchange=function(){broke[b.dataset.r]=b.checked;ran=false;clearTimeout(busy);$('run').textContent='Run the checks and ship';lab();};});
+  $('run').onclick=function(){ran=false;lab();$('run').textContent='Checking';clearTimeout(busy);busy=setTimeout(function(){ran=true;$('run').textContent='Run the checks and ship';lab();},600);};
+  $('labReset').onclick=function(){broke={};ran=false;clearTimeout(busy);$('run').textContent='Run the checks and ship';boxes.forEach(function(b){b.checked=false;});lab();};
+  lab();
+
+  /* Reading level, same formula as Lifted's checker */
+  function syl(w){w=w.toLowerCase().replace(/^['’]+|['’]+$/g,'');if(w.length<=3)return 1;w=w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/,'').replace(/^y/,'');return Math.max(1,(w.match(/[aeiouy]{1,2}/g)||[]).length);}
+  function grade(t){
+    t=t.trim();var n=(t.match(/[.!?]+[”"’)\]]*(?:\s|$)/g)||[]).length;if(!/[.!?][”"’)\]]*$/.test(t))n++;n=Math.max(1,n);
+    var u=t.replace(/“[^”]*”/g,' ').replace(/"[^"]{3,}"/g,' '),re=/[A-Za-z'’]+/g,m,ws=[];
+    while((m=re.exec(u))){var w=m[0];if(!/[A-Za-z]/.test(w))continue;if(/^[A-Z]/.test(w)&&w!=='I'&&!/(?:^|[.!?:;]\s*[”"’)\]]*\s+|[“"(]\s*)$/.test(u.slice(0,m.index)))continue;ws.push(w);}
+    if(!ws.length)return null;
+    return Math.round((.39*ws.length/n+11.8*ws.reduce(function(a,w){return a+syl(w);},0)/ws.length-15.59)*10)/10;
+  }
+  function meter(){var g=grade($('line').value);
+    $('gNum').textContent=g===null?'–':Math.max(0,g).toFixed(1);
+    $('gTxt').textContent=g===null?'Write a few words':g<=5.9?'Grade level, plain enough to ship':'Grade level, too hard for Lifted';}
+  $('line').oninput=meter;
+  document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){$('line').value=b.dataset.t;meter();say($('gNum').textContent+'. '+$('gTxt').textContent);};});
+  meter();
+})();
+</script>
+</body>
+</html>

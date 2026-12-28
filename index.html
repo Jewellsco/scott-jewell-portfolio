@@ -501,7 +501,7 @@
   .hp-cap a:hover{border-color:var(--accent);color:var(--accent);}
 
   @media(max-width:920px){
-    .hero-grid{grid-template-columns:1fr;gap:48px;justify-items:start;}
+    .hero-grid{grid-template-columns:minmax(0,1fr);gap:48px;}
     .hero-visual{justify-content:flex-start;margin-top:0;}
   }
   @media(max-width:820px){
@@ -719,6 +719,17 @@
   .cbx-lock{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#005288;background:rgba(255,255,255,.92);border:1px solid #D8E4EE;border-radius:999px;padding:5px 10px;box-shadow:0 4px 12px rgba(10,42,66,.12);}
   .cbx-lock svg{width:10px;height:10px;}
   .cbx-vs{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5B7285;text-align:center;}
+  /* the four stats wrap two by two on phones, so the intro is never cut off */
+  @media(max-width:680px){.hero-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;}.hm{margin-right:0;padding-right:0;border-right:none;}}
+  /* ===== GODSPEED AND LIFTED COVERS ===== */
+  .card .thumb.gsx{background:#1A3A8F;}.card .thumb.lfx{background:#C8B6FF;}
+  .card .thumb.gsx::before,.card .thumb.lfx::before{display:none;}
+  .gsx-c{position:absolute;inset:0;}.gsx-c .pb{display:block;width:100%;height:100%;}
+  .pb-lines{stroke:#F5F5F7;}.pb-inkf{fill:#F5F5F7;}
+  .card .thumb.lfx img{position:absolute;left:50%;top:15%;width:33%;max-width:none;height:auto;object-fit:fill;border-radius:22px;border:5px solid #0A0A0F;transform:translateX(var(--x)) translateY(var(--y,0)) rotate(var(--r,0deg));transition:transform .55s cubic-bezier(.2,.7,.2,1);}
+  .card:hover .thumb.lfx img{transform:translateX(var(--x)) translateY(calc(var(--y,0px) - 8px)) rotate(var(--r,0deg));}
+  @media(max-width:480px){.card .thumb.lfx img{border-radius:17px;border-width:4px;width:35%;}}
+  @media(prefers-reduced-motion:reduce){.card .thumb.lfx img{transition:none;}}
 </style>
 </head>
 <body>
@@ -1043,9 +1054,34 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <h2>Selected work</h2>
-      <span class="idx">Seven projects</span>
+      <span class="idx">Eleven projects</span>
     </div>
     <div class="work-grid">
+      <a class="card reveal" href="case-godspeed.html" style="--i:0">
+        <div class="thumb gsx"><span class="badge">Live product</span>
+          <div class="gsx-c" id="gsBoard"></div>
+        </div>
+        <div class="card-body">
+          <div class="ctags">Youth sports · Web + iPhone · Founder</div>
+          <h3>Godspeed Basketball, a Club in One Place</h3>
+          <p>The website, parent portal, admin tools and team app that run a youth basketball club in Denver. I designed them and directed AI coding agents to build them.</p>
+          <span class="more">View case study <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+
+      <a class="card reveal" href="case-lifted.html" style="--i:1">
+        <div class="thumb lfx"><span class="badge">Live product</span>
+          <img src="assets/case/lifted/life-areas.webp" alt="" loading="lazy" style="--x:-137%;--y:22px;--r:-5deg">
+          <img src="assets/case/lifted/games.webp" alt="" loading="lazy" style="--x:37%;--y:22px;--r:5deg">
+          <img src="assets/case/lifted/dry-ground.webp" alt="" loading="lazy" style="--x:-50%">
+        </div>
+        <div class="card-body">
+          <div class="ctags">Bible and music · Web + iPhone · Founder</div>
+          <h3>Lifted, Plain Answer First</h3>
+          <p>A Bible and music app that opens with one plain line and keeps the depth one tap down. I designed it, then turned my taste into rules that AI coding agents follow.</p>
+          <span class="more">View case study <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
 
       <div class="card reveal cvsx" style="--i:0">
         <a class="cvsx-face on" href="case-caregiver.html">
@@ -1336,6 +1372,16 @@
       <span class="idx">2006 to present</span>
     </div>
     <div class="reveal">
+      <div class="xp-row">
+        <div class="xp-date">2026 to Present</div>
+        <div><div class="xp-role">Founder &amp; Product Designer</div><div class="xp-co">Lifted · Bible and music</div>
+          <div class="xp-desc">Took a Bible and music product from idea to a live web app and iPhone app in about two months, with a design system and checks that guide AI coding agents.</div></div>
+      </div>
+      <div class="xp-row">
+        <div class="xp-date">2025 to Present</div>
+        <div><div class="xp-role">Founder &amp; Product Designer</div><div class="xp-co">Godspeed Basketball · Youth sports</div>
+          <div class="xp-desc">Designed and shipped the website, parent portal, admin tools and iPhone app that run a youth basketball club, by directing AI coding agents.</div></div>
+      </div>
       <div class="xp-row">
         <div class="xp-date">2025 to Present</div>
         <div><div class="xp-role">Founder &amp; Lead Product Designer</div><div class="xp-co">BagEquity · Fintech</div>
@@ -1864,7 +1910,7 @@
 <script>
 (function(){
   'use strict';
-  var MAIL='jewelltscott@gmail.com',KEY='gb_notes_v1';
+  var MAIL='jewellsco@gmail.com',KEY='gb_notes_v1';
   var layer=document.createElement('div');layer.id='gbLayer';document.body.appendChild(layer);
   var toast=document.createElement('div');toast.className='gb-toast';document.body.appendChild(toast);var tt;
   function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show');},2600);}
@@ -2074,5 +2120,7 @@
 })();
 </script>
 
+<script src="assets/playboard.js"></script>
+<script>if(window.PlayBoard)PlayBoard(document.getElementById('gsBoard'),{dark:true,fire:true,auto:true,loop:true,fit:'xMidYMid slice'});</script>
 </body>
 </html>
