@@ -308,40 +308,6 @@
   .push .pa{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#F2CE8B;margin-top:10px;}
   .push .pa svg{width:12px;height:12px;transition:transform .3s cubic-bezier(.2,.9,.3,1.4);}
   .push:hover .pa svg{transform:translateX(4px);}
-  /* the full stop */
-  .inv{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:24px;
-    background:rgba(4,6,12,0);backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px);
-    opacity:0;pointer-events:none;
-    transition:opacity .5s ease,background .5s ease,backdrop-filter .5s ease,-webkit-backdrop-filter .5s ease;}
-  .inv.show{opacity:1;pointer-events:auto;background:rgba(4,6,12,.62);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
-  .inv-card{width:min(500px,92vw);text-align:center;position:relative;
-    background:linear-gradient(180deg,rgba(24,20,10,.92),rgba(12,13,20,.94));
-    border:1px solid rgba(232,176,75,.5);border-radius:24px;padding:34px 30px 28px;
-    box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 0 0 rgba(232,176,75,0);
-    transform:translateY(26px) scale(.94);
-    transition:transform .65s cubic-bezier(.16,1,.3,1);}
-  .inv.show .inv-card{transform:none;animation:invGlow 1.8s ease .4s 1;}
-  @keyframes invGlow{0%{box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 0 0 rgba(232,176,75,.5);}
-    100%{box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 34px 12px rgba(232,176,75,0);}}
-  .inv-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#F2CE8B;margin-bottom:14px;}
-  .inv-card h3{font-family:var(--display);font-weight:700;font-size:25px;letter-spacing:-.5px;color:#fff;margin-bottom:10px;}
-  .inv-card p{font-size:14px;color:#D9CBAE;line-height:1.65;max-width:36ch;margin:0 auto 22px;}
-  .inv-go{display:inline-flex;align-items:center;gap:9px;text-decoration:none;
-    background:linear-gradient(120deg,#E8B04B,#F2CE8B);color:#221604;
-    font:700 14.5px var(--sans);border-radius:40px;padding:14px 26px;
-    box-shadow:0 14px 34px rgba(232,176,75,.3);
-    transition:transform .3s cubic-bezier(.2,.9,.3,1.4),box-shadow .3s ease;}
-  .inv-go:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(232,176,75,.4);}
-  .inv-go svg{width:14px;height:14px;transition:transform .3s cubic-bezier(.2,.9,.3,1.4);}
-  .inv-go:hover svg{transform:translateX(4px);}
-  .inv-feats{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;text-align:left;
-    margin:0 auto 24px;max-width:390px;}
-  .inv-feat{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:#E7DFCB;line-height:1.45;}
-  .inv-feat svg{width:14px;height:14px;flex:none;color:#F2CE8B;margin-top:1px;}
-  .inv-sub{font-size:11.5px;color:#9C8F70;margin-top:12px;}
-  @media(max-width:480px){.inv-feats{grid-template-columns:1fr;}}
-  @media(prefers-reduced-motion:reduce){.inv,.inv-card{transition:none;}.inv.show .inv-card{animation:none;}}
 
   .rw{position:fixed;inset:0;z-index:100;background:#0B0E17;transform:translateX(100%);
     transition:transform .65s cubic-bezier(.32,.72,0,1);box-shadow:-30px 0 80px rgba(0,0,0,.55);}
@@ -372,7 +338,7 @@
   html.embed .top,html.embed .backlink{display:none;}
   html.embed .stage{zoom:.9;}
   html.embed .dev-wrap{animation:none;}
-  html.autoplay .panel,html.autoplay .top,html.autoplay .backlink,html.autoplay .inv,html.autoplay .rw{display:none!important;}
+  html.autoplay .panel,html.autoplay .top,html.autoplay .backlink,html.autoplay .rw{display:none!important;}
   html.autoplay body{padding:10px;display:block;}
   html.autoplay .stage{zoom:1;display:block;}
   html.autoplay .dev-wrap{animation:none;margin:0;}
@@ -619,22 +585,6 @@
 
   <div class="backlink">← <a href="case-cvs.html">Back to the CVS case study</a></div>
 
-  <div class="inv" id="inv" role="dialog" aria-modal="true" aria-label="See the rework" aria-hidden="true">
-    <div class="inv-card">
-      <div class="inv-eyebrow">You just saw what shipped at CVS</div>
-      <h3>Now see where I would take it</h3>
-      <p>That phone is the real CVS account and sign in flow, the one I designed for millions of members, rebuilt as working UI. The rework is the same product pushed further, live and tappable, not a mockup.</p>
-    <div class="inv-feats">
-      <span class="inv-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No red header bars anywhere</span>
-      <span class="inv-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>One clear next step on every screen</span>
-      <span class="inv-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Editing in sheets that keep your place</span>
-      <span class="inv-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Passkeys ahead of passwords</span>
-    </div>
-      <a class="inv-go" id="invGo" href="cvs-prototype-next.html" target="_blank" rel="noopener">Open the rework<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <div class="inv-sub">About a minute, every screen responds</div>
-    </div>
-  </div>
-
   <div class="rw" id="rw" aria-hidden="true">
     <button class="rw-back" id="rwBack" type="button"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to the rebuild</button>
     <iframe id="rwFrame" title="The rework, no red headers"></iframe>
@@ -822,43 +772,15 @@
     setTimeout(() => { nc.classList.remove('live','bye'); caption.innerHTML = ''; }, 420);
   }
 
-  // ---- the earned invitation, a full stop ----
-  const inv = document.getElementById('inv');
-  let invShown = false;
-
-  function inviteSeen(){
-    try{ if(localStorage.getItem('cvs_rework_invite')) return true; }catch(e){}
-    try{ if(sessionStorage.getItem('cvs_rework_invite')) return true; }catch(e){}
-    try{ if(document.cookie.indexOf('cvs_rework_invite=1') > -1) return true; }catch(e){}
-    return false;
-  }
-  function markInviteSeen(){
-    try{ localStorage.setItem('cvs_rework_invite','1'); }catch(e){}
-    try{ sessionStorage.setItem('cvs_rework_invite','1'); }catch(e){}
-    try{ document.cookie = 'cvs_rework_invite=1;max-age=31536000;path=/;SameSite=Lax'; }catch(e){}
-  }
-  if(inviteSeen()) invShown = true;
-  if(new URLSearchParams(location.search).has('r')){ markInviteSeen(); invShown = true; }
-  function showInvite(){
-    if(invShown) return;
-    if(document.documentElement.classList.contains('embed')){
-      invShown = true;
-      try{ parent.postMessage({ type: 'cvsInvite' }, '*'); }catch(e){}
-      return;
-    }
-    if(inviteSeen()){ invShown = true; return; }
-    invShown = true;
-    markInviteSeen();
-    setTimeout(() => { inv.setAttribute('aria-hidden','false'); inv.classList.add('show'); }, 250);
-  }
-  function hideInvite(){ inv.classList.remove('show'); inv.setAttribute('aria-hidden','true'); }
-  function readyPush(){ document.body.classList.add('pushrdy'); showInvite(); }
+  // ---- the push card appears once the demo has been seen ----
+  let pushReady = false;
+  function readyPush(){ pushReady = true; document.body.classList.add('pushrdy'); }
   const devEl = document.getElementById('devWrap');
   if(devEl){
     let sraf = 0;
     function scheck(){
       sraf = 0;
-      if(invShown) return;
+      if(pushReady) return;
       const r = devEl.getBoundingClientRect();
       const nearEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 90;
       if((r.bottom > 0 && r.bottom < window.innerHeight * .5) || (nearEnd && window.scrollY > 40)) readyPush();
@@ -888,11 +810,6 @@
   if(pushCard && !embedded){
     pushCard.addEventListener('click', e => { e.preventDefault(); openRw(); });
   }
-  const invGo = document.getElementById('invGo');
-  invGo.addEventListener('click', e => {
-    if(!embedded){ e.preventDefault(); hideInvite(); openRw(); }
-    else hideInvite();
-  });
   rwBack.addEventListener('click', closeRw);
   document.addEventListener('keydown', e => {
     if(e.key === 'Escape' && rw.classList.contains('show')) closeRw();
