@@ -6,10 +6,271 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/case-cvs",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/case-cvs.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/cvs-prototype",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/cvs-prototype.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/cvs-prototype-next",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/cvs-prototype-next.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/case-caregiver",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/case-caregiver.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/caregiver-redesign",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/caregiver-redesign.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/case-bagequity",
+      "destination": "/bagequity",
+      "permanent": true
+    },
+    {
+      "source": "/case-bagequity.html",
+      "destination": "/bagequity",
+      "permanent": true
+    },
+    {
+      "source": "/bagequity-prototype",
+      "destination": "/bagequity",
+      "permanent": true
+    },
+    {
+      "source": "/bagequity-prototype.html",
+      "destination": "/bagequity",
+      "permanent": true
+    },
+    {
+      "source": "/case-godspeed",
+      "destination": "/godspeed",
+      "permanent": true
+    },
+    {
+      "source": "/case-godspeed.html",
+      "destination": "/godspeed",
+      "permanent": true
+    },
+    {
+      "source": "/case-lifted",
+      "destination": "/lifted",
+      "permanent": true
+    },
+    {
+      "source": "/case-lifted.html",
+      "destination": "/lifted",
+      "permanent": true
+    },
+    {
+      "source": "/cobank-concept",
+      "destination": "/cobank",
+      "permanent": true
+    },
+    {
+      "source": "/cobank-concept.html",
+      "destination": "/cobank",
+      "permanent": true
+    },
+    {
+      "source": "/cobank-prototype",
+      "destination": "/cobank",
+      "permanent": true
+    },
+    {
+      "source": "/cobank-prototype.html",
+      "destination": "/cobank",
+      "permanent": true
+    },
+    {
+      "source": "/cobank-prototype-screens",
+      "destination": "/cobank",
+      "permanent": true
+    },
+    {
+      "source": "/cobank-prototype-screens.html",
+      "destination": "/cobank",
+      "permanent": true
+    },
+    {
+      "source": "/gamechanger-concept",
+      "destination": "/gamechanger",
+      "permanent": true
+    },
+    {
+      "source": "/gamechanger-concept.html",
+      "destination": "/gamechanger",
+      "permanent": true
+    },
+    {
+      "source": "/gamechanger-lofi",
+      "destination": "/gamechanger",
+      "permanent": true
+    },
+    {
+      "source": "/gamechanger-lofi.html",
+      "destination": "/gamechanger",
+      "permanent": true
+    },
+    {
+      "source": "/ibotta-concept",
+      "destination": "/ibotta",
+      "permanent": true
+    },
+    {
+      "source": "/ibotta-concept.html",
+      "destination": "/ibotta",
+      "permanent": true
+    },
+    {
+      "source": "/tava-concept",
+      "destination": "/tava",
+      "permanent": true
+    },
+    {
+      "source": "/tava-concept.html",
+      "destination": "/tava",
+      "permanent": true
+    },
+    {
+      "source": "/Scott-Jewell-Resume",
+      "destination": "/resume",
+      "permanent": true
+    },
+    {
+      "source": "/Scott-Jewell-Resume.html",
+      "destination": "/resume",
+      "permanent": true
+    },
+    {
+      "source": "/Scott-Jewell-Portfolio",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Scott-Jewell-Portfolio.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/case-brandgo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/case-brandgo.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/case-freebird",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/case-freebird.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hdn-concept",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hdn-concept.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Card-In-Use-Prototype",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Card-In-Use-Prototype.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Designjoy-Grade-Demo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Designjoy-Grade-Demo.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/dj-card-fast",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/dj-card-fast.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/assets/freebird-modern-mobile",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/assets/freebird-modern-mobile.html",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
