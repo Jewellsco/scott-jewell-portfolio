@@ -23,6 +23,11 @@
   ],
   "redirects": [
     {
+      "source": "/Scott-Jewell-Resume.pdf",
+      "destination": "/Jewell-Scott-Resume.pdf",
+      "permanent": true
+    },
+    {
       "source": "/case-cvs",
       "destination": "/work",
       "permanent": true
