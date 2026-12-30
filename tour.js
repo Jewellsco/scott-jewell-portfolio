@@ -36,11 +36,21 @@ function tour(sec, steps) {
   new IntersectionObserver(e => { vis = e[0].isIntersecting; if (!vis) hold(); else if (run) im.forEach(e => e.play && e.classList.contains('on') && !e.ended && e.play().catch(() => {})); if (vis && !begun && !calmT) { begun = 1; play(0) } }, { threshold: .35 }).observe(ph);
   if (calmT) btn.textContent = 'Play';
 }
+// heavy parts wait until someone scrolls near them
+{
+  const near = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    near.unobserve(e.target); const t = e.target;
+    if (t.dataset.src) t.src = t.dataset.src;
+    if (t.dataset.poster) t.poster = t.dataset.poster;
+  }), { rootMargin: '900px 0px' });
+  document.querySelectorAll('[data-src],[data-poster]').forEach(e => near.observe(e));
+}
 // the thinking stays closed until someone asks
 {
   const b = document.getElementById('ask'), t = document.getElementById('thinking');
   if (b) {
-    const set = (o, go) => { t.hidden = !o; b.setAttribute('aria-expanded', o); b.textContent = o ? 'Hide the thinking' : 'See the thinking'; if (o) { t.querySelectorAll('[data-src]').forEach(f => { f.src = f.dataset.src; f.removeAttribute('data-src') }); if (go) t.scrollIntoView({ behavior: calmT ? 'auto' : 'smooth' }) } };
+    const set = (o, go) => { t.hidden = !o; b.setAttribute('aria-expanded', o); b.textContent = o ? 'Hide the thinking' : 'See the thinking'; if (o) { if (go) t.scrollIntoView({ behavior: calmT ? 'auto' : 'smooth' }) } };
     b.onclick = () => set(t.hidden, 1);
     if (location.hash == '#thinking') set(1, 1);
   }
